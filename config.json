@@ -1,0 +1,117 @@
+{
+  "college": "DY Patil College of Engineering",
+  "hostel": "Boys & Girls Hostel",
+  "tagline": "Your home away from home",
+  "gate": {
+    "open": "5:30 AM",
+    "close": "10:00 PM",
+    "lateNote": "Late entry after closing needs written warden permission."
+  },
+  "meals": [
+    {
+      "name": "Breakfast",
+      "time": "7:30 AM – 9:00 AM",
+      "price": 40,
+      "icon": "🥞"
+    },
+    {
+      "name": "Lunch",
+      "time": "12:30 PM – 2:00 PM",
+      "price": 70,
+      "icon": "🍛"
+    },
+    {
+      "name": "Dinner",
+      "time": "8:00 PM – 9:30 PM",
+      "price": 70,
+      "icon": "🍽️"
+    }
+  ],
+  "amenities": [
+    {
+      "icon": "📶",
+      "title": "High-speed Wi-Fi",
+      "text": "Campus-grade internet in all rooms and common areas."
+    },
+    {
+      "icon": "💧",
+      "title": "24×7 Water",
+      "text": "RO drinking water and hot water in the mornings."
+    },
+    {
+      "icon": "🔌",
+      "title": "Power Backup",
+      "text": "Generator backup so study never stops."
+    },
+    {
+      "icon": "🧺",
+      "title": "Laundry",
+      "text": "Washing machines available on a fixed weekly schedule."
+    },
+    {
+      "icon": "📚",
+      "title": "Study Room",
+      "text": "Quiet reading hall open until midnight."
+    },
+    {
+      "icon": "🛡️",
+      "title": "Security & CCTV",
+      "text": "Guards at the gate and CCTV on every corridor."
+    },
+    {
+      "icon": "🩺",
+      "title": "First Aid",
+      "text": "First-aid kit and tie-up with a nearby clinic."
+    },
+    {
+      "icon": "🏏",
+      "title": "Recreation",
+      "text": "Common room, indoor games and a sports ground."
+    },
+    {
+      "icon": "👨‍👩‍👧",
+      "title": "Visitors",
+      "text": "Parents/guardians allowed 10:00 AM – 6:00 PM with entry."
+    }
+  ],
+  "rules": [
+    "Carry your ID card at all times",
+    "Silence hours: 11:00 PM – 6:00 AM",
+    "No cooking appliances in rooms"
+  ],
+  "contact": {
+    "warden": "Warden Name",
+    "phone": "+91 00000 00000",
+    "email": "hostel@example.edu"
+  },
+  "billing": {
+    "graceDays": 7,
+    "payAt": "Hostel Reception"
+  },
+  "gallery": [
+    {
+      "emoji": "🏢",
+      "caption": "Hostel building"
+    },
+    {
+      "emoji": "🛏️",
+      "caption": "Rooms"
+    },
+    {
+      "emoji": "🍛",
+      "caption": "Mess hall"
+    },
+    {
+      "emoji": "📚",
+      "caption": "Study room"
+    },
+    {
+      "emoji": "🏏",
+      "caption": "Sports ground"
+    },
+    {
+      "emoji": "🌳",
+      "caption": "Campus view"
+    }
+  ]
+}

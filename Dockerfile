@@ -1,10 +1,8 @@
-FROM gcc:13 AS build
+FROM gcc:13
+RUN apt-get update && apt-get install -y libcurl4-openssl-dev && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY main.cpp .
-RUN g++ -O2 -std=c++17 -static main.cpp -o hostel
-FROM debian:bookworm-slim
-WORKDIR /app
-COPY --from=build /app/hostel .
+RUN g++ -O2 -std=c++17 main.cpp -o hostel -lcurl
 COPY public ./public
 COPY data ./data
 ENV PORT=8080
