@@ -82,12 +82,12 @@ const vector<string> FILES = {"config.json", "rooms.txt", "students.txt", "mess.
 size_t wcb(char* p, size_t s, size_t n, void* u) { ((string*)u)->append(p, s * n); return s * n; }
 string sbCall(const string& method, const string& path, const string& body, bool& ok) {
   CURL* c = curl_easy_init(); string out; curl_slist* h = 0;
-  h = curl_slist_append(h, ("apikey: " + SBK).c_str()); h = curl_slist_append(h, ("Authorization: Bearer " + SBK).c_str());
+  h = curl_slist_append(h, ("apikey: " + SBK).c_str()); if (SBK.rfind("sb_", 0) != 0) h = curl_slist_append(h, ("Authorization: Bearer " + SBK).c_str());
   h = curl_slist_append(h, "Content-Type: application/json"); h = curl_slist_append(h, "Prefer: resolution=merge-duplicates");
   curl_easy_setopt(c, CURLOPT_URL, (SBU + path).c_str()); curl_easy_setopt(c, CURLOPT_CUSTOMREQUEST, method.c_str());
   if (!body.empty()) curl_easy_setopt(c, CURLOPT_POSTFIELDS, body.c_str());
   curl_easy_setopt(c, CURLOPT_HTTPHEADER, h); curl_easy_setopt(c, CURLOPT_WRITEFUNCTION, wcb); curl_easy_setopt(c, CURLOPT_WRITEDATA, &out); curl_easy_setopt(c, CURLOPT_TIMEOUT, 10L);
-  ok = curl_easy_perform(c) == CURLE_OK; long code = 0; curl_easy_getinfo(c, CURLINFO_RESPONSE_CODE, &code); if (code >= 300) ok = false;
+  ok = curl_easy_perform(c) == CURLE_OK; long code = 0; curl_easy_getinfo(c, CURLINFO_RESPONSE_CODE, &code); if (code >= 300) ok = false; if (!ok) cerr << "database error: http " << code << " " << out.substr(0, 200) << endl;
   curl_slist_free_all(h); curl_easy_cleanup(c); return out;
 }
 #endif
