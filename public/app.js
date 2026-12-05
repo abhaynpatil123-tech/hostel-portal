@@ -30,7 +30,7 @@ function render(){
   const rl=$('#rulesList');rl.replaceChildren();CFG.rules.forEach(r=>rl.append(el('li','',r)));
   $('#contact').textContent=`Warden: ${CFG.contact.warden} · ${CFG.contact.phone} · ${CFG.contact.email}`;
   $('#mMeal').replaceChildren(...CFG.meals.map(m=>{const o=el('option','',`${m.name} (₹${m.price})`);o.value=m.name;return o}));
-  $('#cfg').value=JSON.stringify(CFG,null,2);
+  $('#cfg').value=JSON.stringify(CFG,null,2);window.afterRender&&afterRender();
 }
 async function loadRooms(){
   ROOMS=await api('/api/rooms');
@@ -39,7 +39,7 @@ async function loadRooms(){
   [['Total beds',cap],['Occupied',occ],['Available',cap-occ]].forEach(([l,v])=>{const p=el('div','pill');p.append(el('b','',v),el('small','',l));st.append(p)});
   const rg=$('#roomGrid');rg.replaceChildren();
   ROOMS.forEach(r=>{const d=el('div','rm '+(r.occ>=r.cap?'full':r.occ?'part':'free'));d.append(el('b','',r.room),el('small','',`${r.occ}/${r.cap} beds`));rg.append(d)});
-  if(KEY)await loadAdmin();
+  if(KEY){await loadAdmin();window.afterAdmin&&await afterAdmin()}
 }
 async function loadAdmin(){
   STU=ROOMS.flatMap(r=>r.students.map(s=>({...s,room:r.room})));
@@ -49,7 +49,7 @@ async function loadAdmin(){
     const b=el('button','','Vacate');b.onclick=async()=>{if(confirm('Remove '+s.name+' and their meal records?')){await api('/api/students?id='+s.id,'DELETE');await loadRooms()}};
     const td=el('td');td.append(b);tr.append(td);t.append(tr)});
   $('#mStu').replaceChildren(...STU.map(s=>{const o=el('option','',`${s.name} (${s.room})`);o.value=s.id;return o}));
-  const log=await api('/api/mess'),tot={};
+  const log=window.LOG=await api('/api/mess'),tot={};
   log.forEach(l=>tot[l.name]=(tot[l.name]||0)+l.price);
   const tt=$('#totTable');tt.replaceChildren();Object.entries(tot).forEach(([n,v])=>{const tr=el('tr');tr.append(el('td','',n),el('td','','₹'+v));tt.append(tr)});
   const lt=$('#logTable');lt.replaceChildren();
@@ -60,7 +60,7 @@ function showPanel(on){$('#loginBox').hidden=on;$('#panel').hidden=!on}
 async function guard(fn){try{await fn()}catch(e){toast('⚠ '+e.message)}}
 $('#loginBtn').onclick=()=>guard(async()=>{KEY=$('#key').value;await api('/api/login');sessionStorage.setItem('adminKey',KEY);showPanel(true);await loadRooms()});
 $('#logout').onclick=()=>{KEY='';sessionStorage.removeItem('adminKey');showPanel(false);loadRooms()};
-$('#allocBtn').onclick=()=>guard(async()=>{const r=await api('/api/students','POST',{name:$('#sName').value,roll:$('#sRoll').value,room:$('#sRoom').value});toast('Allocated to room '+r.room);['#sName','#sRoll','#sRoom'].forEach(s=>$(s).value='');await loadRooms()});
+$('#allocBtn').onclick=()=>guard(async()=>{const r=await api('/api/students','POST',{name:$('#sName').value,roll:$('#sRoll').value,room:$('#sRoom').value});alert('Room '+r.room+' allocated.\nStudent login PIN: '+r.pin+'\nNote it down and give it to the student - it is shown only once.');['#sName','#sRoll','#sRoom'].forEach(s=>$(s).value='');await loadRooms()});
 $('#addRoomBtn').onclick=()=>guard(async()=>{await api('/api/rooms','POST',{room:$('#nRoom').value,cap:$('#nCap').value});toast('Room saved');await loadRooms()});
 $('#mealBtn').onclick=()=>guard(async()=>{const m=CFG.meals.find(x=>x.name===$('#mMeal').value);
   await api('/api/mess','POST',{id:$('#mStu').value,meal:m.name,price:m.price,date:$('#mDate').value||new Date().toISOString().slice(0,10)});toast('Meal logged');await loadAdmin()});
