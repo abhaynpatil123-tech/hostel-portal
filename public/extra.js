@@ -4,7 +4,7 @@ const MON=m=>new Date(m+'-01T00:00:00Z').toLocaleString('en-IN',{month:'long',ye
 const sum=a=>a.reduce((x,e)=>x+e.price,0);
 /* theme */
 function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t)}catch{}$('#themeBtn').textContent=t==='dark'?'☀️':'🌙'}
-let th='dark';try{th=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch{}
+let th='dark';try{th=localStorage.getItem('theme')||'dark'}catch{}
 setTheme(th);$('#themeBtn').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
 /* charts */
 function bars(host,labels,vals){const mx=Math.max(1,...vals),W=Math.max(300,labels.length*48),Hh=150;let s=`<svg class="chart" viewBox="0 0 ${W} ${Hh+26}">`;
