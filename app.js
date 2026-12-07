@@ -1,4 +1,4 @@
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const $=s=>document.querySelector(s)||document.createElement('div'), $$=s=>[...document.querySelectorAll(s)];
 let KEY=sessionStorage.getItem('adminKey')||'', CFG={}, ROOMS=[], STU=[];
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
 const toast=m=>{$('#msg').textContent=m;setTimeout(()=>$('#msg').textContent='',4000)};
@@ -39,7 +39,7 @@ async function loadRooms(){
   [['Total beds',cap],['Occupied',occ],['Available',cap-occ]].forEach(([l,v])=>{const p=el('div','pill');p.append(el('b','',v),el('small','',l));st.append(p)});
   const rg=$('#roomGrid');rg.replaceChildren();
   ROOMS.forEach(r=>{const d=el('div','rm '+(r.occ>=r.cap?'full':r.occ?'part':'free'));d.append(el('b','',r.room),el('small','',`${r.occ}/${r.cap} beds`));rg.append(d)});
-  if(KEY){await loadAdmin();window.afterAdmin&&await afterAdmin()}
+  if(KEY&&document.getElementById('panel')){await loadAdmin();window.afterAdmin&&await afterAdmin()}
 }
 async function loadAdmin(){
   STU=ROOMS.flatMap(r=>r.students.map(s=>({...s,room:r.room})));

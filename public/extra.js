@@ -44,7 +44,7 @@ async function loadMe(){const r=await fetch('/api/me',{headers:{'X-Token':TOK}})
     const b=el('button','n','View bill');b.onclick=()=>showBill(me,m,g[m],i);const td=el('td');td.append(b);r.append(td);t.append(r)});
   bc.append(t);d.append(bc)}
 $('#sdBtn').onclick=()=>guard(async()=>{const r=await api('/api/slogin','POST',{roll:$('#sdRoll').value,pin:$('#sdPin').value});TOK=r.token;sessionStorage.setItem('tok',TOK);$('#sdPin').value='';await loadMe()});
-if(TOK)loadMe();
+if(TOK&&document.getElementById('sDash'))loadMe();
 /* warden side */
 async function afterAdmin(){
   [...$('#stuTable').rows].slice(1).forEach((tr,i)=>{const s=STU[i],b=el('button','n','Reset PIN');b.onclick=()=>guard(async()=>{const r=await api('/api/resetpin','POST',{id:s.id});alert('New PIN for '+s.name+': '+r.pin)});const td=el('td');td.append(b);tr.append(td)});

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warden Login – Hostel Portal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="cur-ring"></div><div id="cur-dot">🔑</div>
+<div id="loader"><div class="ld-box"><div class="ld-logo">DYPCOE</div><p>Opening the hostel gates…</p><div class="bar"><i></i></div></div></div>
+<header class="nav">
+  <b id="brand">DY Patil College of Engineering</b>
+  <nav><a href="/">Home</a><a href="student.html">Students</a><a href="warden.html">Warden</a><button id="themeBtn" title="Dark / light">☀️</button></nav>
+</header>
+<main>
+  <section id="warden" class="reveal"><h2>Warden panel</h2>
+    <div id="loginBox" class="card"><p>Enter the admin key to allocate rooms, log meals and edit this website.</p>
+      <input id="key" type="password" placeholder="Admin key"><button id="loginBtn">Login</button></div>
+    <div id="panel" hidden>
+      <div class="tabs"><button data-t="t1" class="on">Allocate</button><button data-t="t2">Mess log</button><button data-t="t4">Billing</button><button data-t="t3">Edit website</button><button id="logout">Logout</button></div>
+      <div class="tab" id="t1"><div class="card row"><input id="sName" placeholder="Student name"><input id="sRoll" placeholder="Roll / PRN"><input id="sRoom" placeholder="Room (blank = auto)"><button id="allocBtn">Allocate</button></div>
+        <div class="card"><table id="stuTable"></table></div>
+        <div class="card row"><input id="nRoom" placeholder="New room no."><input id="nCap" type="number" placeholder="Beds"><button id="addRoomBtn">Add / update room</button></div></div>
+      <div class="tab" id="t2" hidden><div class="card row"><select id="mStu"></select><select id="mMeal"></select><input id="mDate" type="date"><button id="mealBtn">Add meal</button></div>
+        <div class="card"><h3>Totals</h3><table id="totTable"></table></div><div class="card"><h3>Entries</h3><table id="logTable"></table></div></div>
+      <div class="tab" id="t4" hidden><div class="card row"><input id="bMonth" type="month"><span id="bSum" class="muted"></span></div>
+        <div class="card"><table id="bTable"></table></div><div class="card"><h3>Mess income by meal</h3><div id="bChart"></div></div></div>
+      <div class="tab" id="t3" hidden><div class="card"><p class="muted">Edit amenities, gate timings, meal prices, rules and contact. This is the file <code>data/config.json</code>.</p>
+        <textarea id="cfg" spellcheck="false"></textarea><button id="saveCfg">Save changes</button></div></div>
+    </div>
+    <p id="msg" class="toast"></p>
+  </section>
+</main>
+<div id="billModal" hidden><div id="billView"></div></div>
+<footer>© DY Patil College of Engineering Hostel</footer>
+<script src="app.js"></script>
+<script src="extra.js"></script>
+</body></html>

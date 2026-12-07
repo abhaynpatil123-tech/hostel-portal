@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Login – Hostel Portal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="cur-ring"></div><div id="cur-dot">🔑</div>
+<div id="loader"><div class="ld-box"><div class="ld-logo">DYPCOE</div><p>Opening the hostel gates…</p><div class="bar"><i></i></div></div></div>
+<header class="nav">
+  <b id="brand">DY Patil College of Engineering</b>
+  <nav><a href="/">Home</a><a href="student.html">Students</a><a href="warden.html">Warden</a><button id="themeBtn" title="Dark / light">☀️</button></nav>
+</header>
+<main>
+  <section id="student" class="reveal"><h2>Student login</h2>
+    <div id="sLogin" class="card row"><input id="sdRoll" placeholder="Roll / PRN"><input id="sdPin" type="password" placeholder="PIN given by warden"><button id="sdBtn">Login</button></div>
+    <div id="sDash" hidden></div>
+    <p id="msg" class="toast"></p></section>
+</main>
+<div id="billModal" hidden><div id="billView"></div></div>
+<footer>© DY Patil College of Engineering Hostel</footer>
+<script src="app.js"></script>
+<script src="extra.js"></script>
+</body></html>
