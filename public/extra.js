@@ -7,9 +7,6 @@ function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.s
 let th='dark';try{th=localStorage.getItem('theme')||'dark'}catch{}
 setTheme(th);$('#themeBtn').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
 /* charts */
-function bars(host,labels,vals){const mx=Math.max(1,...vals),W=Math.max(300,labels.length*48),Hh=150;let s=`<svg class="chart" viewBox="0 0 ${W} ${Hh+26}">`;
-  vals.forEach((v,i)=>{const h=v/mx*Hh,x=i*48+8;s+=`<rect class="bar" x="${x}" y="${Hh-h}" width="32" height="${h}" rx="5"/><text x="${x+16}" y="${Hh-h-4}" text-anchor="middle">₹${v}</text><text class="lb" x="${x+16}" y="${Hh+16}" text-anchor="middle">${H(labels[i])}</text>`});
-  host.innerHTML=vals.length?s+'</svg>':'<p class="muted">No data yet.</p>'}
 /* gallery */
 function afterRender(){const g=$('#galGrid');g.replaceChildren();
   (CFG.gallery||[]).forEach((p,i)=>{const t=el('div','tile pop');t.style.animationDelay=i*80+'ms';
@@ -37,8 +34,7 @@ async function loadMe(){const r=await fetch('/api/me',{headers:{'X-Token':TOK}})
   const top=el('div','card');top.append(el('h3','',`Welcome, ${me.name}`),el('p','muted',`Room ${me.room} · Roll ${me.roll}`));const lo=el('button','','Logout');lo.onclick=()=>{TOK='';sessionStorage.removeItem('tok');d.hidden=true;$('#sLogin').hidden=false};top.append(lo);d.append(top);
   Object.keys(g).sort().reverse().forEach(m=>{const i=info(m,paid.has(m)),tot=sum(g[m]);
     if(i.st==='due'||i.st==='overdue'){const b=el('div','banner '+(i.st==='overdue'?'bad':''));b.append(el('b','',`Reminder: mess bill for ${MON(m)} is ₹${tot}.`),el('p','',`Please pay at the ${CFG.billing?.payAt||'Hostel Reception'} by ${fmt(i.due)}${i.st==='overdue'?' – OVERDUE':''}.`));d.append(b)}});
-  const cur=today().slice(0,7),cs=g[cur]||[],c=el('div','card');c.append(el('h3','',`This month: ₹${sum(cs)}`));const ch=el('div');c.append(ch);d.append(c);
-  const days={};cs.forEach(e=>days[e.date.slice(8)]=(days[e.date.slice(8)]||0)+e.price);bars(ch,Object.keys(days).sort(),Object.keys(days).sort().map(k=>days[k]));
+  const cur=today().slice(0,7),cs=g[cur]||[],c=el('div','card');c.append(el('h3','',`This month: ₹${sum(cs)}`));d.append(c);
   const bc=el('div','card'),t=el('table');bc.append(el('h3','','My bills'));
   Object.keys(g).sort().reverse().forEach(m=>{const i=info(m,paid.has(m)),r=el('tr');r.append(el('td','',MON(m)),el('td','','₹'+sum(g[m])));const s=el('td'),tg=el('span','tag '+i.st,{paid:'Paid',running:'Running',due:'Due by '+fmt(i.due),overdue:'Overdue'}[i.st]);s.append(tg);r.append(s);
     const b=el('button','n','View bill');b.onclick=()=>showBill(me,m,g[m],i);const td=el('td');td.append(b);r.append(td);t.append(r)});
@@ -57,5 +53,5 @@ async function afterAdmin(){
     if(tot){const p=el('button',isPaid?'':'g',isPaid?'Mark unpaid':'Mark paid');p.onclick=()=>guard(async()=>{await api('/api/pay','POST',{id:s.id,month:m,paid:isPaid?0:1,date:today()});await afterAdmin()});td.append(p)}
     r.append(td);t.append(r)});
   $('#bSum').textContent=`Collected ₹${got} · Pending ₹${due}`;
-  const by={};LOG.filter(l=>l.date.startsWith(m)).forEach(l=>by[l.meal]=(by[l.meal]||0)+l.price);bars($('#bChart'),Object.keys(by),Object.values(by))}
+  }
 $('#bMonth').onchange=()=>guard(afterAdmin);
